@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KANKANA</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: #050510;
+  color: white;
+  overflow-x: hidden;
+}
+
+/* PARTICLE BACKGROUND */
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+}
+
+/* HERO */
+header {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+h1 {
+  font-size: 4rem;
+  background: linear-gradient(90deg,#00eaff,#6a00ff);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* TYPING */
+.typing {
+  font-size: 1.2rem;
+  margin-top: 10px;
+  opacity: 0.8;
+}
+
+/* BUTTON */
+.btn {
+  margin-top: 20px;
+  padding: 12px 30px;
+  border-radius: 30px;
+  border: none;
+  background: linear-gradient(45deg,#00eaff,#6a00ff);
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 20px #00eaff;
+}
+
+/* SECTION */
+section {
+  padding: 80px 10%;
+  background: linear-gradient(180deg,#050510,#0a0a1a);
+}
+
+/* TITLES */
+h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  background: linear-gradient(90deg,#00eaff,#6a00ff);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* GRID */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+  gap: 20px;
+}
+
+/* CARDS */
+.card {
+  backdrop-filter: blur(10px);
+  background: rgba(255,255,255,0.05);
+  padding: 20px;
+  border-radius: 15px;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 0 20px #00eaff;
+}
+
+/* IMAGE SECTION */
+.image-section {
+  text-align: center;
+}
+
+.image-section img {
+  width: 280px;
+  border-radius: 20px;
+  box-shadow: 0 0 30px #00eaff;
+  transition: 0.3s;
+}
+
+.image-section img:hover {
+  transform: scale(1.05);
+}
+
+/* FLOW */
+.flow {
+  text-align: center;
+  line-height: 2;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 30px;
+  opacity: 0.5;
+}
+</style>
+
+</head>
+
+<body>
+
+<canvas id="bg"></canvas>
+
+<header>
+  <h1>KANKANA</h1>
+  <div class="typing" id="typing"></div>
+  <button class="btn">Explore</button>
+</header>
+
+<section class="image-section">
+  <h2>Smart Safety Bracelet</h2>
+  <img src="https://images.unsplash.com/photo-1612817159949-195b6eb9e31a">
+</section>
+
+<section>
+  <h2>🚀 Features</h2>
+  <div class="grid">
+    <div class="card">🚨 Emergency SOS Activation</div>
+    <div class="card">📍 Real-Time GPS Tracking</div>
+    <div class="card">📞 Instant Call & SMS Alert</div>
+    <div class="card">🎤 Live Audio Monitoring</div>
+    <div class="card">📷 Evidence Capture</div>
+    <div class="card">⌚ Smart Wearable Design</div>
+  </div>
+</section>
+
+<section class="image-section">
+  <h2>AI-Powered Safety Technology</h2>
+  <img src="https://images.unsplash.com/photo-1535223289827-42f1e9919769">
+</section>
+
+<section>
+  <h2>⚙️ How It Works</h2>
+  <div class="flow">
+    Press SOS → Detect Location → Send SMS → Start Call → Capture Image
+  </div>
+</section>
+
+<section>
+  <h2>🧩 Components</h2>
+  <div class="grid">
+    <div class="card">ESP32-CAM</div>
+    <div class="card">SIM800L</div>
+    <div class="card">GPS Module</div>
+    <div class="card">Microphone</div>
+    <div class="card">Battery</div>
+    <div class="card">Power Circuit</div>
+  </div>
+</section>
+
+<footer>
+  © 2026 KANKANA | Dev Gupta
+</footer>
+
+<script>
+// Typing Effect
+const text = "Smart Wearable Safety System";
+let i = 0;
+function typing() {
+  if(i < text.length){
+    document.getElementById("typing").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typing,50);
+  }
+}
+typing();
+
+// Particle Background
+const canvas = document.getElementById("bg");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+for(let i=0;i<100;i++){
+  particles.push({
+    x: Math.random()*canvas.width,
+    y: Math.random()*canvas.height,
+    size: Math.random()*2,
+    speedX: Math.random()*0.5,
+    speedY: Math.random()*0.5
+  });
+}
+
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particles.forEach(p=>{
+    ctx.fillStyle="#00eaff";
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+    ctx.fill();
+
+    p.x += p.speedX;
+    p.y += p.speedY;
+
+    if(p.x>canvas.width) p.x=0;
+    if(p.y>canvas.height) p.y=0;
+  });
+  requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+
+</body>
+</html>
